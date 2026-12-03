@@ -527,16 +527,18 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
-  - name: "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+  - name: "🇮🇳 🔒 VL-WS-NA 🇮🇳 IN-13.140.56.100:14430"
     type: "vless"
-    server: "185.67.126.88"
-    port: 443
-    uuid: "03fcc618-b93d-6796-6aed-8a38c975d581"
+    server: "13.140.56.100"
+    port: 14430
+    uuid: "68512eac-cd53-4de3-8d1e-08f6e04af1a9"
     udp: true
-    tls: true
-    network: "tcp"
-    servername: "kuruish.org"
-    client-fingerprint: "chrome"
+    tls: false
+    network: "ws"
+    ws-opts:
+      path: "/vless"
+      headers:
+        Host: "13.140.56.100"
   - name: "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-139.84.135.130:443"
     type: "vless"
     server: "139.84.135.130"
@@ -551,21 +553,25 @@ proxies:
       path: "/"
       headers:
         Host: "shuma.ccwu.cc"
-  - name: "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-13.140.74.242:443"
+  - name: "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
     type: "vless"
-    server: "13.140.74.242"
+    server: "185.67.126.88"
     port: 443
-    uuid: "213224a4-6cd1-b7f4-8bbc-4f50e5ed847b"
+    uuid: "03fcc618-b93d-6796-6aed-8a38c975d581"
     udp: true
     tls: true
-    network: "ws"
-    servername: "xray-ikmqcro3-rapid-river-6.cloady.io"
-    client-fingerprint: "firefox"
-    ws-opts:
-      path: "/c54a815e676d9acc"
-      headers:
-        Host: "xray-ikmqcro3-rapid-river-6.cloady.io"
-  - name: "🇮🇳 🔒 VL-WS-NONE 🇮🇳 IN-13.140.56.100:14430"
+    network: "tcp"
+    servername: "kuruish.org"
+    client-fingerprint: "chrome"
+  - name: "🇮🇳 IN🇮🇳 | 152.67.8.205-80 | 278.61ms"
+    type: "vmess"
+    server: "152.67.8.205"
+    port: 80
+    uuid: "9db4c708-aef8-4359-821b-38e47990be0d"
+    alterId: 0
+    cipher: "auto"
+    udp: true
+  - name: "🇮🇳 IN🇮🇳 | 13.140.56.100-14430 | 426.49ms"
     type: "vless"
     server: "13.140.56.100"
     port: 14430
@@ -575,47 +581,19 @@ proxies:
     network: "ws"
     ws-opts:
       path: "/vless"
-  - name: "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+247.31ms"
-    type: "ss"
-    server: "64.227.160.216"
-    port: 12502
-    cipher: "aes-128-gcm"
-    password: "Kjg1G8DFYQoxLm0wrHKjZQunu1J6ryoH7"
-    udp: true
-  - name: "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-185.222.30.149:443"
-    type: "vless"
-    server: "185.222.30.149"
-    port: 443
-    uuid: "f4b08bf1-d9bd-4755-aa88-ba922282c608"
-    udp: true
-    tls: true
-    network: "tcp"
-    servername: "nemicro473.nashjournal1.com"
-    client-fingerprint: "firefox"
-    flow: "xtls-rprx-vision"
-    reality-opts:
-      public-key: "E2VU2gVSjS7QPkgCNmyC3sp1uNjUrdA-Tm4vCR4tEw0"
-      short-id: "7066aedcee832680"
-  - name: "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-64.227.160.216:12502"
-    type: "ss"
-    server: "64.227.160.216"
-    port: 12502
-    cipher: "aes-128-gcm"
-    password: "Kjg1G8DFYQoxLm0wrHKjZQunu1J6ryoH"
-    udp: true
-  - name: "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-172.105.39.124:7002"
+  - name: "🇮🇳 IN🇮🇳+|+172.105.39.124-7002+|+212.97ms"
     type: "ss"
     server: "172.105.39.124"
     port: 7002
     cipher: "aes-256-gcm"
     password: "RexnBgU7EV5ADxG"
     udp: true
-  - name: "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+  - name: "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+244.7ms"
     type: "ss"
-    server: "134.209.147.198"
-    port: 990
-    cipher: "chacha20-ietf-poly1305"
-    password: "f8f7aCzcPKbsF8p3"
+    server: "64.227.160.216"
+    port: 12502
+    cipher: "aes-128-gcm"
+    password: "Kjg1G8DFYQoxLm0wrHKjZQunu1J6ryoH7"
     udp: true
   - name: "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-194.61.31.126:2053"
     type: "vless"
@@ -630,15 +608,14 @@ proxies:
     reality-opts:
       public-key: "PuAGLfJy6cu1TNoHuKIKSxPetCbZI41fc8hQDjWPIAU"
       short-id: "9980e0609b0d3891"
-  - name: "🇮🇳 🇮🇳 | @WhiteDNS | IN51|2.0MB/s|DNSOK|GPT⁺-IN"
-    type: "vmess"
-    server: "152.67.8.205"
-    port: 80
-    uuid: "9db4c708-aef8-4359-821b-38e47990be0d"
-    alterId: 0
-    cipher: "auto"
+  - name: "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+    type: "ss"
+    server: "134.209.147.198"
+    port: 990
+    cipher: "chacha20-ietf-poly1305"
+    password: "f8f7aCzcPKbsF8p3"
     udp: true
-  - name: "🇮🇳 🇸🇬 | @WhiteDNS | SG130|901KB/s|DNSOK|GPT⁺-IN"
+  - name: "🇮🇳 🇮🇳 | @WhiteDNS | IN28|1.3MB/s|DNSOK|GPT⁺-IN"
     type: "vless"
     server: "13.140.56.100"
     port: 14430
@@ -665,6 +642,27 @@ proxies:
     reality-opts:
       public-key: "QLjTpkXRB453R9fXhJzKkc_q_gSm2MZrIOuxW4uW-mI"
       short-id: "221873918e0bb74d"
+  - name: "🇮🇳 Rose | 🇮🇳 IN | SS | 384"
+    type: "ss"
+    server: "64.227.160.216"
+    port: 12502
+    cipher: "aes-128-gcm"
+    password: "Kjg1G8DFYQoxLm0wrHKjZQunu1J6ryoH"
+    udp: true
+  - name: "🇮🇳 137-🇮🇳 IN grpc-reality ✂️@GheychiAmoozesh"
+    type: "vless"
+    server: "india.fastdbn.com"
+    port: 8443
+    uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c"
+    udp: true
+    tls: true
+    network: "grpc"
+    servername: "ftp.debian.org"
+    client-fingerprint: "qq"
+    reality-opts:
+      public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"
+    grpc-opts:
+      grpc-service-name: "ftp.debian.org"
 proxy-groups:
   - name: "نوع انتخاب پروکسی 🔀"
     type: "select"
@@ -679,19 +677,19 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
-      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 🔒 VL-WS-NA 🇮🇳 IN-13.140.56.100:14430"
       - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-139.84.135.130:443"
-      - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-13.140.74.242:443"
-      - "🇮🇳 🔒 VL-WS-NONE 🇮🇳 IN-13.140.56.100:14430"
-      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+247.31ms"
-      - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-185.222.30.149:443"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-64.227.160.216:12502"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-172.105.39.124:7002"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 IN🇮🇳 | 152.67.8.205-80 | 278.61ms"
+      - "🇮🇳 IN🇮🇳 | 13.140.56.100-14430 | 426.49ms"
+      - "🇮🇳 IN🇮🇳+|+172.105.39.124-7002+|+212.97ms"
+      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+244.7ms"
       - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-194.61.31.126:2053"
-      - "🇮🇳 🇮🇳 | @WhiteDNS | IN51|2.0MB/s|DNSOK|GPT⁺-IN"
-      - "🇮🇳 🇸🇬 | @WhiteDNS | SG130|901KB/s|DNSOK|GPT⁺-IN"
+      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🇮🇳 | @WhiteDNS | IN28|1.3MB/s|DNSOK|GPT⁺-IN"
       - "🇮🇳 🔒 VL-RAW-RLT 🇮🇳 IN-148.113.5.44:443"
+      - "🇮🇳 Rose | 🇮🇳 IN | SS | 384"
+      - "🇮🇳 137-🇮🇳 IN grpc-reality ✂️@GheychiAmoozesh"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
     type: "url-test"
@@ -700,19 +698,19 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 🔒 VL-WS-NA 🇮🇳 IN-13.140.56.100:14430"
       - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-139.84.135.130:443"
-      - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-13.140.74.242:443"
-      - "🇮🇳 🔒 VL-WS-NONE 🇮🇳 IN-13.140.56.100:14430"
-      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+247.31ms"
-      - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-185.222.30.149:443"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-64.227.160.216:12502"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-172.105.39.124:7002"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 IN🇮🇳 | 152.67.8.205-80 | 278.61ms"
+      - "🇮🇳 IN🇮🇳 | 13.140.56.100-14430 | 426.49ms"
+      - "🇮🇳 IN🇮🇳+|+172.105.39.124-7002+|+212.97ms"
+      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+244.7ms"
       - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-194.61.31.126:2053"
-      - "🇮🇳 🇮🇳 | @WhiteDNS | IN51|2.0MB/s|DNSOK|GPT⁺-IN"
-      - "🇮🇳 🇸🇬 | @WhiteDNS | SG130|901KB/s|DNSOK|GPT⁺-IN"
+      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🇮🇳 | @WhiteDNS | IN28|1.3MB/s|DNSOK|GPT⁺-IN"
       - "🇮🇳 🔒 VL-RAW-RLT 🇮🇳 IN-148.113.5.44:443"
+      - "🇮🇳 Rose | 🇮🇳 IN | SS | 384"
+      - "🇮🇳 137-🇮🇳 IN grpc-reality ✂️@GheychiAmoozesh"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
     type: "load-balance"
@@ -722,19 +720,19 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
-      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 🔒 VL-WS-NA 🇮🇳 IN-13.140.56.100:14430"
       - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-139.84.135.130:443"
-      - "🇮🇳 🔒 VL-WS-TLS 🇮🇳 IN-13.140.74.242:443"
-      - "🇮🇳 🔒 VL-WS-NONE 🇮🇳 IN-13.140.56.100:14430"
-      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+247.31ms"
-      - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-185.222.30.149:443"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-64.227.160.216:12502"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-172.105.39.124:7002"
-      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🔒 VL-TCP-TLS 🇮🇳 IN-185.67.126.88:443"
+      - "🇮🇳 IN🇮🇳 | 152.67.8.205-80 | 278.61ms"
+      - "🇮🇳 IN🇮🇳 | 13.140.56.100-14430 | 426.49ms"
+      - "🇮🇳 IN🇮🇳+|+172.105.39.124-7002+|+212.97ms"
+      - "🇮🇳 IN🇮🇳+|+64.227.160.216-12502+|+244.7ms"
       - "🇮🇳 🔒 VL-TCP-RLT 🇮🇳 IN-194.61.31.126:2053"
-      - "🇮🇳 🇮🇳 | @WhiteDNS | IN51|2.0MB/s|DNSOK|GPT⁺-IN"
-      - "🇮🇳 🇸🇬 | @WhiteDNS | SG130|901KB/s|DNSOK|GPT⁺-IN"
+      - "🇮🇳 🔒 SS-TCP-NA 🇮🇳 IN-134.209.147.198:990"
+      - "🇮🇳 🇮🇳 | @WhiteDNS | IN28|1.3MB/s|DNSOK|GPT⁺-IN"
       - "🇮🇳 🔒 VL-RAW-RLT 🇮🇳 IN-148.113.5.44:443"
+      - "🇮🇳 Rose | 🇮🇳 IN | SS | 384"
+      - "🇮🇳 137-🇮🇳 IN grpc-reality ✂️@GheychiAmoozesh"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
     type: "select"
