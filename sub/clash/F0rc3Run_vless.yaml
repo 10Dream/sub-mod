@@ -527,6 +527,89 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
+  - name: "88.218.42.25"
+    type: "vless"
+    server: "88.218.42.25"
+    port: 443
+    uuid: "6acbb906-839c-47eb-971a-9a1c4181c0d2"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "www.microsoft.com"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "WQKkH8fhUL1HScfGdaVTAtCS-F1D5f-7NJgJ2gdwRyU"
+      short-id: "9c16f325"
+  - name: "31.56.18.99"
+    type: "vless"
+    server: "31.56.18.99"
+    port: 443
+    uuid: "0ef68b29-266e-4e0a-b935-eaa02975a439"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "play.cloudconsole.ru"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "RtoBkG8dr6pam2Z7bskxQxSlw17C1pDfzYeafDo2nG8"
+      short-id: "d16188300cd57a53"
+  - name: "149.88.106.72"
+    type: "vless"
+    server: "149.88.106.72"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+  - name: "66.90.116.135"
+    type: "vless"
+    server: "66.90.116.135"
+    port: 443
+    uuid: "6b9aec02-7ea9-4760-bbfa-738341571e01"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "www.apple.com"
+    client-fingerprint: "safari"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI"
+      short-id: "3694f3a8e358a29d"
+  - name: "172.64.152.19"
+    type: "vless"
+    server: "172.64.152.19"
+    port: 443
+    uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4"
+    udp: true
+    tls: true
+    network: "ws"
+    servername: "jp3.yohototo.top"
+    client-fingerprint: "unsafe"
+    ws-opts:
+      path: "/tyxyws"
+      headers:
+        Host: "jp3.yohototo.top"
+  - name: "163.128.99.186"
+    type: "vless"
+    server: "163.128.99.186"
+    port: 443
+    uuid: "08e8f802-15b1-4874-8ed5-724a869a359e"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "www.apple.com"
+    client-fingerprint: "safari"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00"
+      short-id: "52cec7b7cc6880ad"
   - name: "104.24.9.103"
     type: "vless"
     server: "104.24.9.103"
@@ -536,6 +619,20 @@ proxies:
     tls: true
     network: "ws"
     servername: "site.check-looks.space"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "site.check-looks.space"
+  - name: "188.114.99.137"
+    type: "vless"
+    server: "188.114.99.137"
+    port: 2083
+    uuid: "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f"
+    udp: true
+    tls: true
+    network: "ws"
+    servername: "site.check-looks.space"
+    client-fingerprint: "chrome"
     ws-opts:
       path: "/"
       headers:
@@ -554,7 +651,14 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
+      - "88.218.42.25"
+      - "31.56.18.99"
+      - "149.88.106.72"
+      - "66.90.116.135"
+      - "172.64.152.19"
+      - "163.128.99.186"
       - "104.24.9.103"
+      - "188.114.99.137"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
     type: "url-test"
@@ -563,7 +667,14 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
+      - "88.218.42.25"
+      - "31.56.18.99"
+      - "149.88.106.72"
+      - "66.90.116.135"
+      - "172.64.152.19"
+      - "163.128.99.186"
       - "104.24.9.103"
+      - "188.114.99.137"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
     type: "load-balance"
@@ -573,7 +684,14 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
+      - "88.218.42.25"
+      - "31.56.18.99"
+      - "149.88.106.72"
+      - "66.90.116.135"
+      - "172.64.152.19"
+      - "163.128.99.186"
       - "104.24.9.103"
+      - "188.114.99.137"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
     type: "select"
