@@ -527,20 +527,44 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
-  - name: "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
+  - name: "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-89.35.14.41:443"
     type: "vless"
-    server: "94.158.245.25"
-    port: 8443
-    uuid: "ff0e3201-aee0-4bde-8f9a-ec948e289ebe"
+    server: "89.35.14.41"
+    port: 443
+    uuid: "6bdb99f8-ff57-48de-bc83-f81339e95337"
+    udp: true
+    tls: true
+    network: "grpc"
+    servername: "feeds-k8uw.sagereef.org"
+    client-fingerprint: "firefox"
+    grpc-opts:
+      grpc-service-name: "mobile.api.Event"
+  - name: "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
+    type: "vless"
+    server: "131.123.31.161"
+    port: 443
+    uuid: "7a23916f-217d-4121-af44-b6f0f9ee31a6"
+    udp: true
+    tls: true
+    network: "grpc"
+    servername: "assets.mediahubcorp.uk"
+    alpn:
+      - "h2"
+    grpc-opts:
+      grpc-service-name: "media.v2.ObjectService"
+  - name: "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
+    type: "vless"
+    server: "158.173.196.71"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     udp: true
     tls: true
     network: "tcp"
-    servername: "it.nvidia.com"
-    client-fingerprint: "firefox"
+    servername: "cloudflare.com"
     flow: "xtls-rprx-vision"
     reality-opts:
-      public-key: "G_fY9pA9N6QmXPUMVPjnxzAqvpyvVRqbPZwOaC7iin0"
-      short-id: "aace430d"
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
   - name: "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+144.2ms"
     type: "ss"
     server: "158.173.196.73"
@@ -555,52 +579,20 @@ proxies:
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=7"
     udp: true
-  - name: "🇲🇩 MD🇲🇩 | feeds-k8uw.sagereef.org-443 | 213.25ms"
+  - name: "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
     type: "vless"
-    server: "89.35.14.41"
-    port: 443
-    uuid: "6bdb99f8-ff57-48de-bc83-f81339e95337"
+    server: "94.158.245.25"
+    port: 8443
+    uuid: "ff0e3201-aee0-4bde-8f9a-ec948e289ebe"
     udp: true
     tls: true
-    network: "grpc"
-    servername: "feeds-k8uw.sagereef.org"
+    network: "tcp"
+    servername: "it.nvidia.com"
     client-fingerprint: "firefox"
-    grpc-opts:
-      grpc-service-name: "mobile.api.Event"
-  - name: "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
-    type: "vless"
-    server: "158.173.196.71"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    udp: true
-    tls: true
-    network: "tcp"
-    servername: "cloudflare.com"
     flow: "xtls-rprx-vision"
     reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
-  - name: "🇲🇩 🇲🇩 | @WhiteDNS | MD7|38.2MB/s|DNSOK|GPT⁺-DE"
-    type: "vless"
-    server: "158.173.196.80"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    udp: true
-    tls: true
-    network: "tcp"
-    servername: "cloudflare.com"
-    client-fingerprint: "random"
-    flow: "xtls-rprx-vision"
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
-  - name: "🇲🇩 🇲🇩 | @WhiteDNS | MD8|36.5MB/s|DNSOK|GPT⁺-DE"
-    type: "ss"
-    server: "158.173.196.82"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
+      public-key: "G_fY9pA9N6QmXPUMVPjnxzAqvpyvVRqbPZwOaC7iin0"
+      short-id: "aace430d"
   - name: "🇲🇩 vmess-158.173.196.72:1270"
     type: "vmess"
     server: "158.173.196.72"
@@ -611,24 +603,11 @@ proxies:
     udp: true
   - name: "🇲🇩 🇲🇩 Chisinau, CU, Moldova"
     type: "ss"
-    server: "leviko-md1474.shopingggg.ir"
+    server: "158.173.196.82"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
-    type: "vless"
-    server: "131.123.31.161"
-    port: 443
-    uuid: "7a23916f-217d-4121-af44-b6f0f9ee31a6"
-    udp: true
-    tls: true
-    network: "grpc"
-    servername: "assets.mediahubcorp.uk"
-    alpn:
-      - "h2"
-    grpc-opts:
-      grpc-service-name: "media.v2.ObjectService"
 proxy-groups:
   - name: "نوع انتخاب پروکسی 🔀"
     type: "select"
@@ -643,16 +622,14 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
-      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-89.35.14.41:443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
+      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+144.2ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+156.71ms"
-      - "🇲🇩 MD🇲🇩 | feeds-k8uw.sagereef.org-443 | 213.25ms"
-      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD7|38.2MB/s|DNSOK|GPT⁺-DE"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD8|36.5MB/s|DNSOK|GPT⁺-DE"
+      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
       - "🇲🇩 vmess-158.173.196.72:1270"
       - "🇲🇩 🇲🇩 Chisinau, CU, Moldova"
-      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
     type: "url-test"
@@ -661,16 +638,14 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-89.35.14.41:443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
+      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+144.2ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+156.71ms"
-      - "🇲🇩 MD🇲🇩 | feeds-k8uw.sagereef.org-443 | 213.25ms"
-      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD7|38.2MB/s|DNSOK|GPT⁺-DE"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD8|36.5MB/s|DNSOK|GPT⁺-DE"
+      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
       - "🇲🇩 vmess-158.173.196.72:1270"
       - "🇲🇩 🇲🇩 Chisinau, CU, Moldova"
-      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
     type: "load-balance"
@@ -680,16 +655,14 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
-      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-89.35.14.41:443"
+      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
+      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+144.2ms"
       - "🇲🇩 MD🇲🇩+|+158.173.196.73-19999+|+156.71ms"
-      - "🇲🇩 MD🇲🇩 | feeds-k8uw.sagereef.org-443 | 213.25ms"
-      - "🇲🇩 REALITY|MD🇲🇩 | 158.173.196.71-52014 | 147.93ms"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD7|38.2MB/s|DNSOK|GPT⁺-DE"
-      - "🇲🇩 🇲🇩 | @WhiteDNS | MD8|36.5MB/s|DNSOK|GPT⁺-DE"
+      - "🇲🇩 🔒 VL-TCP-RLT 🇲🇩 MD-94.158.245.25:8443"
       - "🇲🇩 vmess-158.173.196.72:1270"
       - "🇲🇩 🇲🇩 Chisinau, CU, Moldova"
-      - "🇲🇩 🔒 VL-GRPC-TLS 🇲🇩 MD-131.123.31.161:443"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
     type: "select"
