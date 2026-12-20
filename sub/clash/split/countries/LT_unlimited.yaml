@@ -527,6 +527,34 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
+  - name: "🇱🇹 Hong Kong 🇭🇰"
+    type: "ss"
+    server: "87.86.208.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+  - name: "🇱🇹 Hong Kong 🇭🇰-1"
+    type: "ss"
+    server: "87.86.208.9"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+  - name: "🇱🇹 Hong Kong 🇭🇰-2"
+    type: "vless"
+    server: "87.86.208.7"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
   - name: "🇱🇹 🔒 VL-TCP-TLS 🇱🇹 LT-84.32.214.173:443"
     type: "vless"
     server: "84.32.214.173"
@@ -617,13 +645,6 @@ proxies:
     cipher: "aes-256-cfb"
     password: "y9VURyNzJWNRYEGQ"
     udp: true
-  - name: "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-87.86.208.9:19999"
-    type: "ss"
-    server: "87.86.208.9"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
   - name: "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-185.237.185.89:990"
     type: "ss"
     server: "185.237.185.89"
@@ -701,20 +722,6 @@ proxies:
     cipher: "aes-256-cfb"
     password: "37Z4TFCYhfxcpc9Q"
     udp: true
-  - name: "🇱🇹 🇱🇹 | @WhiteDNS | LT20|36.3MB/s|DNSOK|GPT⁺-DE"
-    type: "vless"
-    server: "87.86.208.7"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    udp: true
-    tls: true
-    network: "tcp"
-    servername: "cloudflare.com"
-    client-fingerprint: "chrome"
-    flow: "xtls-rprx-vision"
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
   - name: "🇱🇹 🇱🇹 | @WhiteDNS | LT21|30.1MB/s|DNSOK|GPT⁺-DE"
     type: "vmess"
     server: "87.86.208.8"
@@ -730,13 +737,6 @@ proxies:
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: "auto"
-    udp: true
-  - name: "🇱🇹 🇱🇹 Vilnius, VL, Lithuania"
-    type: "ss"
-    server: "87.86.208.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
   - name: "🇱🇹 🔒 TR-WS-TLS 🇱🇹 LT-86.38.214.205:443"
     type: "trojan"
@@ -912,6 +912,9 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
+      - "🇱🇹 Hong Kong 🇭🇰"
+      - "🇱🇹 Hong Kong 🇭🇰-1"
+      - "🇱🇹 Hong Kong 🇭🇰-2"
       - "🇱🇹 🔒 VL-TCP-TLS 🇱🇹 LT-84.32.214.173:443"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9068"
@@ -921,7 +924,6 @@ proxy-groups:
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-188.214.135.162:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9011"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9008"
-      - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-87.86.208.9:19999"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-185.237.185.89:990"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-87.86.208.16:52014"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-88.119.176.24:443"
@@ -930,10 +932,8 @@ proxy-groups:
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9002"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443-1"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9086"
-      - "🇱🇹 🇱🇹 | @WhiteDNS | LT20|36.3MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 🇱🇹 | @WhiteDNS | LT21|30.1MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 vmess-87.86.208.15:11371"
-      - "🇱🇹 🇱🇹 Vilnius, VL, Lithuania"
       - "🇱🇹 🔒 TR-WS-TLS 🇱🇹 LT-86.38.214.205:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-89.116.180.49:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-195.181.244.216:443"
@@ -956,6 +956,9 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
+      - "🇱🇹 Hong Kong 🇭🇰"
+      - "🇱🇹 Hong Kong 🇭🇰-1"
+      - "🇱🇹 Hong Kong 🇭🇰-2"
       - "🇱🇹 🔒 VL-TCP-TLS 🇱🇹 LT-84.32.214.173:443"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9068"
@@ -965,7 +968,6 @@ proxy-groups:
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-188.214.135.162:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9011"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9008"
-      - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-87.86.208.9:19999"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-185.237.185.89:990"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-87.86.208.16:52014"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-88.119.176.24:443"
@@ -974,10 +976,8 @@ proxy-groups:
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9002"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443-1"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9086"
-      - "🇱🇹 🇱🇹 | @WhiteDNS | LT20|36.3MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 🇱🇹 | @WhiteDNS | LT21|30.1MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 vmess-87.86.208.15:11371"
-      - "🇱🇹 🇱🇹 Vilnius, VL, Lithuania"
       - "🇱🇹 🔒 TR-WS-TLS 🇱🇹 LT-86.38.214.205:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-89.116.180.49:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-195.181.244.216:443"
@@ -1001,6 +1001,9 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
+      - "🇱🇹 Hong Kong 🇭🇰"
+      - "🇱🇹 Hong Kong 🇭🇰-1"
+      - "🇱🇹 Hong Kong 🇭🇰-2"
       - "🇱🇹 🔒 VL-TCP-TLS 🇱🇹 LT-84.32.214.173:443"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9068"
@@ -1010,7 +1013,6 @@ proxy-groups:
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-188.214.135.162:443"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9011"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9008"
-      - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-87.86.208.9:19999"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-185.237.185.89:990"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-87.86.208.16:52014"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-88.119.176.24:443"
@@ -1019,10 +1021,8 @@ proxy-groups:
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9002"
       - "🇱🇹 🔒 VL-TCP-RLT 🇱🇹 LT-84.32.215.94:443-1"
       - "🇱🇹 🔒 SS-TCP-NA 🇱🇹 LT-195.238.126.20:9086"
-      - "🇱🇹 🇱🇹 | @WhiteDNS | LT20|36.3MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 🇱🇹 | @WhiteDNS | LT21|30.1MB/s|DNSOK|GPT⁺-DE"
       - "🇱🇹 vmess-87.86.208.15:11371"
-      - "🇱🇹 🇱🇹 Vilnius, VL, Lithuania"
       - "🇱🇹 🔒 TR-WS-TLS 🇱🇹 LT-86.38.214.205:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-89.116.180.49:443"
       - "🇱🇹 🔒 TR-WS-NA 🇱🇹 LT-195.181.244.216:443"

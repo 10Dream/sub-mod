@@ -527,21 +527,20 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
-  - name: "149.88.106.72"
+  - name: "82.47.142.16"
     type: "vless"
-    server: "149.88.106.72"
+    server: "82.47.142.16"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     udp: true
     tls: true
     network: "tcp"
     servername: "cloudflare.com"
-    client-fingerprint: "chrome"
     flow: "xtls-rprx-vision"
     reality-opts:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
-  - name: "149.88.106.72-1"
+  - name: "149.88.106.72"
     type: "vless"
     server: "149.88.106.72"
     port: 52014
@@ -555,21 +554,21 @@ proxies:
     reality-opts:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
-  - name: "66.90.116.135"
+  - name: "149.88.106.72-1"
     type: "vless"
-    server: "66.90.116.135"
-    port: 443
-    uuid: "6b9aec02-7ea9-4760-bbfa-738341571e01"
+    server: "149.88.106.72"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     udp: true
     tls: true
-    network: "raw"
-    servername: "www.apple.com"
-    client-fingerprint: "safari"
+    network: "tcp"
+    servername: "cloudflare.com"
+    client-fingerprint: "chrome"
     flow: "xtls-rprx-vision"
     reality-opts:
-      public-key: "lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI"
-      short-id: "3694f3a8e358a29d"
-  - name: "66.90.116.135-1"
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+  - name: "66.90.116.135"
     type: "vless"
     server: "66.90.116.135"
     port: 443
@@ -590,13 +589,27 @@ proxies:
     uuid: "29fa207c-e157-4aac-b0fb-1eda28031788"
     udp: true
     tls: true
-    network: "tcp"
+    network: "raw"
     servername: "www.apple.com"
-    client-fingerprint: "firefox"
+    client-fingerprint: "chrome"
     flow: "xtls-rprx-vision"
     reality-opts:
       public-key: "2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I"
       short-id: "e148f71a25c7f167"
+  - name: "66.90.116.135-1"
+    type: "vless"
+    server: "66.90.116.135"
+    port: 443
+    uuid: "6b9aec02-7ea9-4760-bbfa-738341571e01"
+    udp: true
+    tls: true
+    network: "raw"
+    servername: "www.apple.com"
+    client-fingerprint: "safari"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI"
+      short-id: "3694f3a8e358a29d"
   - name: "66.90.116.78-1"
     type: "vless"
     server: "66.90.116.78"
@@ -604,9 +617,9 @@ proxies:
     uuid: "29fa207c-e157-4aac-b0fb-1eda28031788"
     udp: true
     tls: true
-    network: "raw"
+    network: "tcp"
     servername: "www.apple.com"
-    client-fingerprint: "chrome"
+    client-fingerprint: "firefox"
     flow: "xtls-rprx-vision"
     reality-opts:
       public-key: "2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I"
@@ -625,11 +638,12 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
+      - "82.47.142.16"
       - "149.88.106.72"
       - "149.88.106.72-1"
       - "66.90.116.135"
-      - "66.90.116.135-1"
       - "66.90.116.78"
+      - "66.90.116.135-1"
       - "66.90.116.78-1"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
@@ -639,11 +653,12 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
+      - "82.47.142.16"
       - "149.88.106.72"
       - "149.88.106.72-1"
       - "66.90.116.135"
-      - "66.90.116.135-1"
       - "66.90.116.78"
+      - "66.90.116.135-1"
       - "66.90.116.78-1"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
@@ -654,11 +669,12 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
+      - "82.47.142.16"
       - "149.88.106.72"
       - "149.88.106.72-1"
       - "66.90.116.135"
-      - "66.90.116.135-1"
       - "66.90.116.78"
+      - "66.90.116.135-1"
       - "66.90.116.78-1"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
