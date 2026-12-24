@@ -527,28 +527,40 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
-  - name: "🇮🇱 Israel 🇮🇱"
-    type: "ss"
-    server: "79.176.255.9"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+    type: "trojan"
+    server: "185.239.48.207"
+    port: 443
+    password: "9b934dc3-e441-4e5c-97d6-681747d4d966"
     udp: true
-  - name: "🇮🇱 Israel 🇮🇱-1"
-    type: "ss"
-    server: "79.176.255.18"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "🇮🇱 Israel 🇮🇱-2"
+    tls: true
+    network: "ws"
+    servername: "joss.gpj.web.id"
+    ws-opts:
+      headers:
+        Host: "joss.gpj.web.id"
+  - name: "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-169.150.248.97:19999"
     type: "ss"
     server: "169.150.248.97"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "🇮🇱 United States 🇺🇸"
+  - name: "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.18:19999"
+    type: "ss"
+    server: "79.176.255.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+  - name: "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.9:19999"
+    type: "ss"
+    server: "79.176.255.9"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+  - name: "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443"
     type: "vless"
     server: "185.95.231.156"
     port: 443
@@ -562,7 +574,7 @@ proxies:
     reality-opts:
       public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
       short-id: "a3a578ab"
-  - name: "🇮🇱 United States 🇺🇸-1"
+  - name: "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443-1"
     type: "vless"
     server: "185.95.231.156"
     port: 443
@@ -576,41 +588,6 @@ proxies:
     reality-opts:
       public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
       short-id: "a3a578ab"
-  - name: "🇮🇱 United States 🇺🇸-2"
-    type: "vless"
-    server: "185.95.231.156"
-    port: 443
-    uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea"
-    udp: true
-    tls: true
-    network: "raw"
-    servername: "www.apple.com"
-    client-fingerprint: "chrome"
-    flow: "xtls-rprx-vision"
-    reality-opts:
-      public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
-      short-id: "a3a578ab"
-  - name: "🇮🇱 United States 🇺🇸-3"
-    type: "vless"
-    server: "185.95.231.156"
-    port: 443
-    uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea"
-    udp: true
-    tls: true
-    network: "tcp"
-    servername: "www.apple.com"
-    client-fingerprint: "random"
-    flow: "xtls-rprx-vision"
-    reality-opts:
-      public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
-      short-id: "a3a578ab"
-  - name: "🇮🇱 Israel 🇮🇱-3"
-    type: "hysteria2"
-    server: "129.159.156.109"
-    port: 50160
-    password: "f25f19f29ce3fb53a35bf1b35b452a43"
-    sni: "www.bing.com"
-    skip-cert-verify: true
   - name: "🇮🇱 REALITY|IL🇮🇱 | 193.202.10.105-18443 | 95.67ms"
     type: "vless"
     server: "193.202.10.105"
@@ -663,18 +640,41 @@ proxies:
     alterId: 0
     cipher: "auto"
     udp: true
-  - name: "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
-    type: "trojan"
-    server: "185.239.48.207"
+  - name: "🇮🇱 United States 🇺🇸"
+    type: "vless"
+    server: "185.95.231.156"
     port: 443
-    password: "9b934dc3-e441-4e5c-97d6-681747d4d966"
+    uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea"
     udp: true
     tls: true
-    network: "ws"
-    servername: "joss.gpj.web.id"
-    ws-opts:
-      headers:
-        Host: "joss.gpj.web.id"
+    network: "raw"
+    servername: "www.apple.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
+      short-id: "a3a578ab"
+  - name: "🇮🇱 United States 🇺🇸-1"
+    type: "vless"
+    server: "185.95.231.156"
+    port: 443
+    uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea"
+    udp: true
+    tls: true
+    network: "tcp"
+    servername: "www.apple.com"
+    client-fingerprint: "random"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To"
+      short-id: "a3a578ab"
+  - name: "🇮🇱 Israel 🇮🇱"
+    type: "hysteria2"
+    server: "129.159.156.109"
+    port: 50160
+    password: "f25f19f29ce3fb53a35bf1b35b452a43"
+    sni: "www.bing.com"
+    skip-cert-verify: true
 proxy-groups:
   - name: "نوع انتخاب پروکسی 🔀"
     type: "select"
@@ -689,20 +689,20 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
-      - "🇮🇱 Israel 🇮🇱"
-      - "🇮🇱 Israel 🇮🇱-1"
-      - "🇮🇱 Israel 🇮🇱-2"
-      - "🇮🇱 United States 🇺🇸"
-      - "🇮🇱 United States 🇺🇸-1"
-      - "🇮🇱 United States 🇺🇸-2"
-      - "🇮🇱 United States 🇺🇸-3"
-      - "🇮🇱 Israel 🇮🇱-3"
+      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-169.150.248.97:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.18:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.9:19999"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443-1"
       - "🇮🇱 REALITY|IL🇮🇱 | 193.202.10.105-18443 | 95.67ms"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL8|4.3MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL9|4.2MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL11|2.4MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 vmess-169.150.248.97:1270"
-      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 United States 🇺🇸"
+      - "🇮🇱 United States 🇺🇸-1"
+      - "🇮🇱 Israel 🇮🇱"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
     type: "url-test"
@@ -711,20 +711,20 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "🇮🇱 Israel 🇮🇱"
-      - "🇮🇱 Israel 🇮🇱-1"
-      - "🇮🇱 Israel 🇮🇱-2"
-      - "🇮🇱 United States 🇺🇸"
-      - "🇮🇱 United States 🇺🇸-1"
-      - "🇮🇱 United States 🇺🇸-2"
-      - "🇮🇱 United States 🇺🇸-3"
-      - "🇮🇱 Israel 🇮🇱-3"
+      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-169.150.248.97:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.18:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.9:19999"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443-1"
       - "🇮🇱 REALITY|IL🇮🇱 | 193.202.10.105-18443 | 95.67ms"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL8|4.3MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL9|4.2MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL11|2.4MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 vmess-169.150.248.97:1270"
-      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 United States 🇺🇸"
+      - "🇮🇱 United States 🇺🇸-1"
+      - "🇮🇱 Israel 🇮🇱"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
     type: "load-balance"
@@ -734,20 +734,20 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
-      - "🇮🇱 Israel 🇮🇱"
-      - "🇮🇱 Israel 🇮🇱-1"
-      - "🇮🇱 Israel 🇮🇱-2"
-      - "🇮🇱 United States 🇺🇸"
-      - "🇮🇱 United States 🇺🇸-1"
-      - "🇮🇱 United States 🇺🇸-2"
-      - "🇮🇱 United States 🇺🇸-3"
-      - "🇮🇱 Israel 🇮🇱-3"
+      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-169.150.248.97:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.18:19999"
+      - "🇮🇱 🔒 SS-TCP-NA 🇮🇱 IL-79.176.255.9:19999"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443"
+      - "🇮🇱 🔒 VL-TCP-RLT 🇮🇱 IL-185.95.231.156:443-1"
       - "🇮🇱 REALITY|IL🇮🇱 | 193.202.10.105-18443 | 95.67ms"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL8|4.3MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL9|4.2MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 🇮🇱 | @WhiteDNS | IL11|2.4MB/s|DNSOK|GPT⁺-IL"
       - "🇮🇱 vmess-169.150.248.97:1270"
-      - "🇮🇱 🔒 TR-WS-TLS 🇮🇱 IL-185.239.48.207:443"
+      - "🇮🇱 United States 🇺🇸"
+      - "🇮🇱 United States 🇺🇸-1"
+      - "🇮🇱 Israel 🇮🇱"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
     type: "select"
