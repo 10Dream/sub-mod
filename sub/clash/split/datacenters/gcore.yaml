@@ -527,13 +527,41 @@ rule-providers:
     interval: 86400
     path: "./ruleset/private.yaml"
 proxies:
-  - name: "🇱🇺 Luxembourg 🇱🇺"
-    type: "ss"
-    server: "92.223.88.176"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
+    type: "vless"
+    server: "92.223.124.62"
+    port: 443
+    uuid: "c14f19c6-5bd9-4dcb-bcbd-00602bce555b"
     udp: true
+    tls: true
+    network: "xhttp"
+    servername: "portal.gcore.com"
+    client-fingerprint: "chrome"
+    alpn:
+      - "h2"
+  - name: "🇦🇪 🔒 VL-WS-NONE 🇦🇪 AE-185.158.133.40:8880"
+    type: "vless"
+    server: "185.158.133.40"
+    port: 8880
+    uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d"
+    udp: true
+    tls: false
+    network: "ws"
+    ws-opts:
+      headers:
+        Host: "vms.lifetime58.workers.dev"
+  - name: "🇦🇪 🔒 VL-WS-NA 🇦🇪 AE-185.158.133.30:8880"
+    type: "vless"
+    server: "185.158.133.30"
+    port: 8880
+    uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d"
+    udp: true
+    tls: false
+    network: "ws"
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "vms.lifetime58.workers.dev"
   - name: "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
     type: "vless"
     server: "95.85.234.66"
@@ -561,6 +589,13 @@ proxies:
     flow: "xtls-rprx-vision"
     reality-opts:
       public-key: "WZami4D42ZojJikzQgAGY73KHXrq9DuIxuS04PWGylk"
+  - name: "🇱🇺 🇱🇺 Luxembourg, LU, Luxembourg"
+    type: "ss"
+    server: "92.223.88.176"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
   - name: "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
     type: "vless"
     server: "gcore.best-cloud.ir"
@@ -585,41 +620,6 @@ proxies:
     client-fingerprint: "firefox"
     alpn:
       - "h2"
-  - name: "🇦🇪 🔒 VL-WS-NONE 🇦🇪 AE-185.158.133.40:8880"
-    type: "vless"
-    server: "185.158.133.40"
-    port: 8880
-    uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d"
-    udp: true
-    tls: false
-    network: "ws"
-    ws-opts:
-      headers:
-        Host: "vms.lifetime58.workers.dev"
-  - name: "🇦🇪 🔒 VL-WS-NA 🇦🇪 AE-185.158.133.30:8880"
-    type: "vless"
-    server: "185.158.133.30"
-    port: 8880
-    uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d"
-    udp: true
-    tls: false
-    network: "ws"
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "vms.lifetime58.workers.dev"
-  - name: "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
-    type: "vless"
-    server: "92.223.124.62"
-    port: 443
-    uuid: "c14f19c6-5bd9-4dcb-bcbd-00602bce555b"
-    udp: true
-    tls: true
-    network: "xhttp"
-    servername: "portal.gcore.com"
-    client-fingerprint: "chrome"
-    alpn:
-      - "h2"
 proxy-groups:
   - name: "نوع انتخاب پروکسی 🔀"
     type: "select"
@@ -634,14 +634,14 @@ proxy-groups:
     type: "select"
     lazy: true
     proxies:
-      - "🇱🇺 Luxembourg 🇱🇺"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
-      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
-      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
+      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
       - "🇦🇪 🔒 VL-WS-NONE 🇦🇪 AE-185.158.133.40:8880"
       - "🇦🇪 🔒 VL-WS-NA 🇦🇪 AE-185.158.133.30:8880"
-      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
+      - "🇱🇺 🇱🇺 Luxembourg, LU, Luxembourg"
+      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
+      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/hand.svg"
   - name: "خودکار (بهترین پینگ) 🤖"
     type: "url-test"
@@ -650,14 +650,14 @@ proxy-groups:
     tolerance: 50
     lazy: true
     proxies:
-      - "🇱🇺 Luxembourg 🇱🇺"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
-      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
-      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
+      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
       - "🇦🇪 🔒 VL-WS-NONE 🇦🇪 AE-185.158.133.40:8880"
       - "🇦🇪 🔒 VL-WS-NA 🇦🇪 AE-185.158.133.30:8880"
-      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
+      - "🇱🇺 🇱🇺 Luxembourg, LU, Luxembourg"
+      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
+      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
     icon: "https://cdn.jsdelivr.net/npm/lucide-static@1.61.0/icons/refresh-cw.svg"
   - name: "توزیع بار چرخشی ⚖️"
     type: "load-balance"
@@ -667,14 +667,14 @@ proxy-groups:
     lazy: true
     timeout: 1500
     proxies:
-      - "🇱🇺 Luxembourg 🇱🇺"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
-      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
-      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
-      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
+      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
       - "🇦🇪 🔒 VL-WS-NONE 🇦🇪 AE-185.158.133.40:8880"
       - "🇦🇪 🔒 VL-WS-NA 🇦🇪 AE-185.158.133.30:8880"
-      - "🇩🇪 🔒 VL-XHTTP-TLS 🇩🇪 DE-92.223.124.62:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.234.66:443"
+      - "🇨🇿 🔒 VL-TCP-RLT 🇨🇿 CZ-95.85.232.23:443"
+      - "🇱🇺 🇱🇺 Luxembourg, LU, Luxembourg"
+      - "🇩🇪 US🇺🇸 | portal.gcore.com-443 | 76.93ms"
+      - "🇩🇪 US🇺🇸 | gcore.com-443 | 99.57ms"
     icon: "https://www.svgrepo.com/show/388466/rotating-forward.svg"
   - name: "دانلود منیجر 📥"
     type: "select"
